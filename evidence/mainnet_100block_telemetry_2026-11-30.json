@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "capture_timestamp_utc": "2026-11-30T14:51:05.742257+00:00",
+    "scope_boundary": "Public L1 RPC and Blockscout API measurements below cover Rayls Public Chain (72957) and Public Testnet (7295799) only. Permissioned behind-the-firewall Rayls Sovereign nodes cannot be queried externally.",
+    "mainnet_rpc": "https://mainnet-rpc.rayls.com/",
+    "testnet_rpc": "https://testnet-rpc.rayls.com/",
+    "client_version_probe": "1.5.3 (6611b476d571e09b10b7e580a82e218cd68696b0)"
+  },
+  "chain_params": {
+    "mainnet_chain_id": 72957,
+    "mainnet_tip_block": 15512154,
+    "mainnet_gas_price_wei": "48000000000",
+    "mainnet_gas_price_gwei": 48.0,
+    "testnet_chain_id": 7295799,
+    "testnet_tip_block": 26283353,
+    "testnet_gas_price_wei": "48000000000"
+  },
+  "consecutive_block_scan": {
+    "scan_mode": "consecutive_step_1",
+    "block_start": 15512055,
+    "block_end": 15512154,
+    "blocks_checked": 100,
+    "parent_hash_links_expected": 99,
+    "parent_hash_links_verified": 99,
+    "non_empty_blocks": 0,
+    "total_txs_in_window": 0,
+    "min_interval_sec": 1,
+    "max_interval_sec": 2,
+    "mean_interval_sec": 1.293,
+    "min_base_fee_gwei": 48.0,
+    "max_base_fee_gwei": 48.0
+  },
+  "explorer_stats": {
+    "mainnet_72957": {
+      "total_blocks": "15511252",
+      "total_transactions": "385254",
+      "average_block_time_ms": 1283.0,
+      "coin_price_usd": null
+    },
+    "testnet_7295799": {
+      "total_blocks": "26270068",
+      "total_transactions": "175780",
+      "average_block_time_ms": 545.0
+    }
+  },
+  "documented_mainnet_contracts": {
+    "USDr_Precompile_ERC20": {
+      "address": "0x0000000000000000000000000000000000000400",
+      "explorer_url": "https://explorer.rayls.com/address/0x0000000000000000000000000000000000000400",
+      "has_bytecode": true,
+      "bytecode_bytes": 1,
+      "name": "USD Rayls",
+      "symbol": "USDr",
+      "decimals": "18",
+      "totalSupply": "24956168434933504401529"
+    },
+    "RLS_Native": {
+      "address": "0x07e17E17e17E17e17e17e17E17E17E17E17e17EA",
+      "explorer_url": "https://explorer.rayls.com/address/0x07e17E17e17E17e17e17e17E17E17E17E17e17EA",
+      "has_bytecode": true,
+      "bytecode_bytes": 122,
+      "name": "Rayls",
+      "symbol": "RLS",
+      "decimals": "18",
+      "totalSupply": "1418589345221905000000000000",
+      "blockscout_name": "ERC1967Proxy",
+      "is_verified": true,
+      "proxy_type": "eip1967",
+      "implementations": [
+        {
+          "address_hash": "0x07E17E17E17E17E17e17E17E17E17E17E17e17eb",
+          "name": "RLS"
+        }
+      ]
+    },
+    "Safe_Multisig_Genesis": {
+      "address": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+      "explorer_url": "https://explorer.rayls.com/address/0x41675c099f32341bf84bfc5382af534df5c7461a",
+      "has_bytecode": true,
+      "bytecode_bytes": 12180,
+      "blockscout_name": null,
+      "is_verified": false,
+      "proxy_type": null,
+      "implementations": []
+    }
+  },
+  "sample_public_erc20_transfer": {
+    "tx_hash": "0x691553ff7cc5760456833120fcc2b4b2829a63df6e1401a87f9adf8b8e37db33",
+    "explorer_url": "https://explorer.rayls.com/tx/0x691553ff7cc5760456833120fcc2b4b2829a63df6e1401a87f9adf8b8e37db33",
+    "block_number": 15506886,
+    "timestamp": "2026-11-30T12:55:24.000000Z",
+    "method": "0x026e402b",
+    "from": "0x10536812B5eab3caf7fbf09296005C9f04C99ABe",
+    "to": "0x07E17E17e17E17E17E17E17e17E17e17E17E17E2",
+    "gas_used": 115443,
+    "token_symbol": "RLS",
+    "token_name": "Rayls",
+    "token_address": "0x07e17E17e17E17e17e17e17E17E17E17E17e17EA",
+    "transfer_from": "0x10536812B5eab3caf7fbf09296005C9f04C99ABe",
+    "transfer_to": "0x07E17E17e17E17E17E17E17e17E17e17E17E17E2",
+    "human_amount": "3830.453482"
+  }
+}

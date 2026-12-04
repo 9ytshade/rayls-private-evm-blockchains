@@ -1,0 +1,20 @@
+# Local docs, drafts, internal scripts, and scratch artifacts
+docs/
+.agents/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# Internal workflow drafts, research dossiers, audio tracks, and helper scripts kept local
+PHASE_1_FACT_AND_SOURCE_DOSSIER.md
+MEDIUM_MAIN_DEEP_ANSWER.md
+GITHUB_CROSS_POST_README.md
+X_QUICK_TAKE_THREAD.md
+VOICEOVER_SCRIPT_TIMECODED.md
+PUBLISH_READY_MEDIUM.md
+PUBLISH_READY_X_THREAD.md
+data/
+scripts/
+assets/*.mp3
+assets/peer_logos/

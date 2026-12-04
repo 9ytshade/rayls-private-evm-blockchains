@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "capture_timestamp_utc": "2026-12-04T12:33:20.653435+00:00",
+    "scope_note": "Read-only verification against Public Mainnet 72957, Public Testnet 7295799, and public GitHub repositories. Behind-the-firewall Rayls Sovereign nodes remain external.",
+    "mainnet_client_version": "1.5.3 (6611b476d571e09b10b7e580a82e218cd68696b0)",
+    "mainnet_tip_at_probe": 15774106
+  },
+  "p256_precompile_probe_public_chain": {
+    "address": "0x0000000000000000000000000000000000000100",
+    "empty_control_address": "0x0000000000000000000000000000000000000199",
+    "valid_secp256r1_payload_hex": "0x435589c01c250db889bc593bf43a0a4c55df59da0b4e34f13eb74b11eefd8da4b59b40166fea9a3f51c31bcdd4372f105ca25d04ad2b82cd47d3168957d697e17e021944ee5618bcc57e4295df1c67d8e2982216ee2683f09a701fef6a48216fa43f07c8f4f33ffbc268770a35079a4245035df6fff75c7fd6a56ca018baf3f636741c856289e4eccb181fb33f4325a17f8c1f143525563cc92c02363acb3384",
+    "mainnet_valid_call_result": "0x",
+    "mainnet_valid_call_error": null,
+    "mainnet_tampered_call_result": "0x",
+    "mainnet_bytecode": "0x",
+    "estimate_gas_0100_hex": "0x6c61",
+    "estimate_gas_0100_dec": 27745,
+    "estimate_gas_0199_dec": 27745,
+    "testnet_valid_call_result": "0x",
+    "axyl_default_hardfork_cap": "Prague (Osaka disabled in default genesis)",
+    "axyl_custom_precompiles": [
+      "0x0000000000000000000000000000000000000400 (ERC20_PRECOMPILE_ADDRESS in crates/execution/evm/src/native_erc20/mod.rs)"
+    ],
+    "enygma_public_passkey_curve": "Client-side secp256k1 derivation (does not depend on 0x0100)",
+    "finding": "On Public Chain 72957 and Testnet 7295799, calling 0x0100 with a valid low-s P-256 signature returns empty 0x and estimates identical calldata baseline gas (27,745 gas) to empty control address 0x0199. In Axyl 1.5.3 / public main 21c8c266 (crates/execution/evm/src/evm/factory.rs), default genesis enables hardforks through Prague with Osaka disabled and registers revm's active hardfork precompiles plus Rayls' ERC-20 precompile at 0x0400. Because EIP-7951 P256 verification (0x0100) activates under Osaka, not Prague, 0x0100 is inactive on Public Chain 72957, Testnet 7295799, and Sovereign ledgers using default public Axyl config; Enygma Public passkeys derive a secp256k1 key client-side."
+  },
+  "rls_uups_proxy_and_safe_singleton": {
+    "rls_proxy_address": "0x07e17E17e17E17e17e17e17E17E17E17E17e17EA",
+    "rls_eip1967_implementation_slot_raw": "0x00000000000000000000000007e17e17e17e17e17e17e17e17e17e17e17e17eb",
+    "rls_eip1967_implementation_address": "0x07e17e17e17e17e17e17e17e17e17e17e17e17eb",
+    "rls_eip1967_admin_slot_raw": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "rls_owner_call_result": null,
+    "rls_owner_call_error": {
+      "code": 3,
+      "message": "execution reverted"
+    },
+    "rls_implementation_role_functions": [
+      "BURNER_ROLE",
+      "DEFAULT_ADMIN_ROLE",
+      "MINTER_ROLE",
+      "PAUSER_ROLE",
+      "UPGRADER_ROLE",
+      "bridgePaused",
+      "grantRole",
+      "hasRole",
+      "pause",
+      "upgradeToAndCall"
+    ],
+    "safe_singleton_address": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+    "safe_version_decoded": "1.4.1",
+    "safe_get_threshold_dec": 1,
+    "safe_get_owners_call": null,
+    "safe_get_owners_error": {
+      "code": 3,
+      "message": "execution reverted: panic: array out-of-bounds access (0x32)",
+      "data": "0x4e487b710000000000000000000000000000000000000000000000000000000000000032"
+    },
+    "finding": "RLS is a UUPS proxy whose EIP-1967 admin slot is zero and verified implementation 0x07E17...17eb exposes OpenZeppelin AccessControl role interfaces (DEFAULT_ADMIN_ROLE, UPGRADER_ROLE, MINTER_ROLE, PAUSER_ROLE, BURNER_ROLE) instead of a single Ownable key. Slot and ABI checks confirm compiled interfaces at probe tip; verifying active signers or timelocks requires separate RoleGranted or hasRole checks. Contract 0x4167...461a returns Safe VERSION() 1.4.1 and getThreshold() 1, confirming canonical Safe singleton deployment on Mainnet 72957 (raw singleton response logged in safe_get_owners_error)."
+  },
+  "pinned_github_source_inspection": {
+    "raylsnetwork/axyl": {
+      "repo": "https://github.com/raylsnetwork/axyl",
+      "head_sha": "21c8c266a58873391e1e5cdd95aab70a202381ed",
+      "head_commit_utc": "2026-12-04T09:03:06Z"
+    },
+    "raylsnetwork/rayls-sovereign-contracts": {
+      "repo": "https://github.com/raylsnetwork/rayls-sovereign-contracts",
+      "head_sha": "ed8863885c8ed5d5d317d47a34c063907192687a",
+      "head_commit_utc": "2026-10-15T16:32:19Z",
+      "non_test_solidity_files_count": 228,
+      "key_contracts_verified": [
+        "src/privateHub/AccessControl/RaylsAccessManagerV1.sol",
+        "src/privateHub/ParticipantStorage/ParticipantStorageV1.sol",
+        "src/privateHub/Teleport/TeleportV1.sol",
+        "src/privateHub/TokenRegistry/TokenRegistryV1.sol",
+        "src/rayls-protocol-sdk/interfaces/ITokenRegistryV1.sol",
+        "src/rayls-protocol/TokenRegistry/PNTokenRegistryV1.sol"
+      ]
+    },
+    "raylsnetwork/rayls-sovereign-relayer": {
+      "repo": "https://github.com/raylsnetwork/rayls-sovereign-relayer",
+      "head_sha": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+      "head_commit_utc": "2026-10-15T15:55:07Z"
+    }
+  }
+}

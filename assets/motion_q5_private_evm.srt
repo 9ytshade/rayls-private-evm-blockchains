@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:02,820
+What is a private EVM blockchain, and who offers one?
+
+2
+00:00:03,500 --> 00:00:04,950
+Let me walk through what changed.
+
+3
+00:00:05,320 --> 00:00:07,550
+Think of a bank running an isolated clearing ledger.
+
+4
+00:00:07,940 --> 00:00:10,820
+Staff reuse Solidity and standard token templates inside,
+
+5
+00:00:11,000 --> 00:00:14,120
+while firewalls block onlookers from reading balances or flows.
+
+6
+00:00:14,600 --> 00:00:17,900
+On public Rayls Mainnet 72957, a live transfer like 0x6915
+
+7
+00:00:18,040 --> 00:00:22,760
+exposes sender and RLS amount openly.
+
+8
+00:00:23,400 --> 00:00:25,820
+Dropping the EVM loses Foundry and Safe tooling,
+
+9
+00:00:25,960 --> 00:00:28,960
+while private EVMs keep the bytecode engine behind strict permissioning.
+
+10
+00:00:29,560 --> 00:00:33,480
+After GoQuorum was archived and Tessera targeted June 2026 sunset,
+
+11
+00:00:33,620 --> 00:00:36,000
+institutions pick between Besu plus Paladin,
+
+12
+00:00:36,160 --> 00:00:41,320
+ZKsync Prividium, Avalanche permissioned L1s, Tempo Zones, non-EVM Canton,
+
+13
+00:00:41,440 --> 00:00:42,320
+and Rayls Sovereign.
+
+14
+00:00:42,940 --> 00:00:49,560
+Rayls splits three layers: each bank hosts Reth plus Axyl inside KMS firewalls,
+
+15
+00:00:49,740 --> 00:00:53,100
+routes encrypted ML-KEM-768 across a Besu Hub,
+
+16
+00:00:53,100 --> 00:00:55,440
+and bridges liquidity to Public Chain 72957.
+
+17
+00:00:55,720 --> 00:01:02,620
+To test live execution without crossing bank firewalls, I scanned 100 Mainnet 72957 blocks:
+
+18
+00:01:02,940 --> 00:01:07,200
+99 of 99 links verified at 1.293 seconds,
+
+19
+00:01:07,200 --> 00:01:12,120
+while Enygma Public stays a Testnet 7295799 pilot.
+
+20
+00:01:12,740 --> 00:01:17,150
+Note key limits: 15,000 TPS applies to standalone Axyl tests,
+
+21
+00:01:17,280 --> 00:01:19,520
+Halborn audited code and consensus security,
+
+22
+00:01:19,700 --> 00:01:23,440
+Rayls lists 30 institutions from live Núclea production to the Drex pilot,
+
+23
+00:01:23,580 --> 00:01:24,860
+and law governs finality.
+
+24
+00:01:25,400 --> 00:01:28,400
+Solidity execution inside, controlled settlement outward.
+
+25
+00:01:29,000 --> 00:01:31,550
+Read my full vendor matrix and Mainnet proofs below.
